@@ -7,6 +7,7 @@ If you are primarily using input only, you will generally only be interacting wi
 ### AddKey
 Creates a new [WootingKey object](WootingKey-Object)  
 `wootingKey := new Wooting.AddKey(<Scan Code>)`  
+**Scan Code:** The Scan Code for the key. This can be obtained from key name using AutoHotkey's `GetKeySC()` function.  
 eg to create a WootingKey for the F1 key: `wootingKey := new Wooting.AddKey(GetKeySC("F1"))`  
 Note that while the AddKey function returns a WootingKey object, the WootingKey is also stored in an array called `WootingKeys` on the WootingAHK object, indexed by Scan Code.  
 For example, to turn off blocking for all WootingKey hotkeys (say you are going into a chatbox and want to be able to type), you could use:  
