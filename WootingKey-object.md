@@ -14,3 +14,42 @@ wootingKey := Wooting.AddKey(GetKeySC("A"))	; Returns a WootingKey
 		.SetHotkey(true)		; Returns the same WootingKey
 ```
 
+# Digital Input  
+You may wish to subscribe to normal non-Wooting keyboard input - this is achieved using AutoHotkey hotkeys. 
+Even if you do not wish to receive notification of key presses via AHK (You can, after all, infer a key press from a change in analog values), you may need this functionality (eg to block a key while in a certain app, to stop the game from seeing the keyboard key get pressed).  
+
+## OnDigital
+Specifies the function to call when digital input occurs  
+`OnDigital(<Callback := 0>)`  
+eg  
+Call `MyFunc` when the key state changes: `wootingKey.OnDigital(Func("MyFunc"))`  
+Turn off digital notifications: `wootingKey.OnDigital()`  
+
+Note that this does not turn on the hotkey, see `SetHotkey` below
+
+When the function is fired, it is passed the new state of the key, `0` for released, `1` for pressed:
+```
+MyFunc(value){
+	; value holds new value of key
+}
+```  
+
+## SetBlock
+Turns on or off blocking for the Hotkey.  
+`SetBlock(<True / False>)`  
+If you just wish to block a key and not receive notification of digital state change, you do not need to use `OnDigital`, you can just use `SetBlock`  
+Note that some games or applications will require the script to be running as admin in order for the block to work.  
+In this instance, if you want to avoid UAC popups every time you run the script, use [RunAsTask](https://www.autohotkey.com/boards/viewtopic.php?t=4334)  
+
+## ToggleBlock
+Toggles the blocking state of the hotkey  
+`ToggleBlock()`  
+
+## SetWinTitle
+Makes the hotkey only take effect (Both digital updates and blocking) in a certain application  
+`SetWinTitle(<WinTitle>)  
+eg `wootingKey.SetWinTitle("ahk_class Notepad")`  
+**WinTitle:** An AHK [WinTitle](https://autohotkey.com/docs/misc/WinTitle.htm) string eg `NameOfSomeWindow` or `ahk_exe SomeGame.exe`  
+
+
+
