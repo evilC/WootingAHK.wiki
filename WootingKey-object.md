@@ -47,7 +47,7 @@ Toggles the blocking state of the hotkey
 
 ## SetWinTitle
 Makes the hotkey only take effect (Both digital updates and blocking) in a certain application  
-`SetWinTitle(<WinTitle>)  
+`SetWinTitle(<WinTitle>)`  
 eg `wootingKey.SetWinTitle("ahk_class Notepad")`  
 **WinTitle:** An AHK [WinTitle](https://autohotkey.com/docs/misc/WinTitle.htm) string eg `NameOfSomeWindow` or `ahk_exe SomeGame.exe`  
 
