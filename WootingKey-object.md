@@ -19,13 +19,14 @@ You may wish to subscribe to normal non-Wooting keyboard input - this is achieve
 Even if you do not wish to receive notification of key presses via AHK (You can, after all, infer a key press from a change in analog values), you may need this functionality (eg to block a key while in a certain app, to stop the game from seeing the keyboard key get pressed).  
 
 ## OnDigital
-Specifies the function to call when digital input occurs  
+Specifies the function to call when digital input occurs.  
+Returns the WootingKey object.  
 `OnDigital(<Callback := 0>)`  
 eg  
 Call `MyFunc` when the key state changes: `wootingKey.OnDigital(Func("MyFunc"))`  
 Turn off digital notifications: `wootingKey.OnDigital()`  
 
-Note that this does not turn on the hotkey, see `SetHotkey` below
+Note that this does not turn on the hotkey, see `SetHotkey` below.
 
 When the function is fired, it is passed the new state of the key, `0` for released, `1` for pressed:
 ```
@@ -36,20 +37,30 @@ MyFunc(value){
 
 ## SetBlock
 Turns on or off blocking for the Hotkey.  
+Returns the WootingKey object.  
 `SetBlock(<True / False>)`  
-If you just wish to block a key and not receive notification of digital state change, you do not need to use `OnDigital`, you can just use `SetBlock`  
+If you just wish to block a key and not receive notification of digital state change, you do not need to use `OnDigital`, you can just use `SetBlock`.  
 Note that some games or applications will require the script to be running as admin in order for the block to work.  
-In this instance, if you want to avoid UAC popups every time you run the script, use [RunAsTask](https://www.autohotkey.com/boards/viewtopic.php?t=4334)  
+In this instance, if you want to avoid UAC popups every time you run the script, use [RunAsTask].(https://www.autohotkey.com/boards/viewtopic.php?t=4334)  
 
 ## ToggleBlock
-Toggles the blocking state of the hotkey  
+Toggles the blocking state of the hotkey.  
+Returns the WootingKey object.  
 `ToggleBlock()`  
 
 ## SetWinTitle
-Makes the hotkey only take effect (Both digital updates and blocking) in a certain application  
+Makes the hotkey only take effect (Both digital updates and blocking) in a certain application.  
+Returns the WootingKey object.  
 `SetWinTitle(<WinTitle>)`  
 eg `wootingKey.SetWinTitle("ahk_class Notepad")`  
 **WinTitle:** An AHK [WinTitle](https://autohotkey.com/docs/misc/WinTitle.htm) string eg `NameOfSomeWindow` or `ahk_exe SomeGame.exe`  
 
+## SetHotkey
+Turns on or off the hotkey (Blocking, if enabled, would apply at this point).  
+Returns the WootingKey object.  
+`SetHotkey(<True / False>)`  
+eg, to turn the hotkey on: `wootingKey.SetHotkey(true))`  
 
-
+## Blocked
+Returns the current state of hotkey blocking.  
+`Blocked()`
