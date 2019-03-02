@@ -5,7 +5,7 @@ If you are primarily using input only, you will generally only be interacting wi
 ## Creating WootingKey objects (Analog / Digital Input)
 
 ### AddKey
-Creates a new WootingKey object
+Creates a new [WootingKey object](WootingKey-Object)  
 `wootingKey := new Wooting.AddKey(<Scan Code>)`  
 eg to create a WootingKey for the F1 key: `wootingKey := new Wooting.AddKey(GetKeySC("F1"))`  
 Note that while the AddKey function returns a WootingKey object, the WootingKey is also stored in an array called `WootingKeys` on the WootingAHK object, indexed by Scan Code.  
