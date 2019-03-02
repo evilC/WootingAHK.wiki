@@ -8,9 +8,9 @@ To make this easier, WootingKey functions are "Chainable" - they return the Woot
 `wootingKey := Wooting.AddKey(GetKeySC("A")).SetBlock(true).SetHotkey(true)`  
 With AHK, you can also span a command over multiple lines if the next line begins in punctuation, which `.` is, so we can put chained functions each on a separate line for code readablity, and also to allow easy commenting out of a line, like so:  
 ```
-wootingKey := Wooting.AddKey(GetKeySC("A"))	; Create a WootingKey for the A key using the Scan Code
-		;.OnAnalog(Func("AxisChanged"))	; (Disabled) Call the Function "AxisChanged" and pass it Analog value
-		.SetBlock(true)			; Enable blocking for the hotkey
-		.SetHotkey(true)		; Turn on the hotkey
+wootingKey := Wooting.AddKey(GetKeySC("A"))	; Returns a WootingKey
+		;.OnAnalog(Func("AxisChanged"))	; Would return the same WootingKey, but commented out
+		.SetBlock(true)			; Returns the same WootingKey
+		.SetHotkey(true)		; Returns the same WootingKey
 ```
 
