@@ -64,3 +64,15 @@ eg, to turn the hotkey on: `wootingKey.SetHotkey(true))`
 ## Blocked
 Returns the current state of hotkey blocking.  
 `Blocked()`
+
+## HotkeyEnabled
+Returns the current hotkey state (True - enabled, False - disabled).  
+`HotkeyEnabled()`  
+
+## AnalogState
+Returns the current state of analog input (0 .. 255).  
+`AnalogState()`  
+
+## DigitalState
+Returns the current state of digital input (0..1).  
+`DigitalState()`  
